@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cheat Sheets — MOS Excel Associate</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  @media print {
+    header.site, .toolbar, footer.site-footer { display: none; }
+  }
+</style>
+</head>
+<body data-page="cheatsheet">
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">MOS Study <span>Excel Associate</span></div>
+    <nav class="links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="practice.html" data-page="practice">Practice Quiz</a>
+      <a href="sandbox.html" data-page="sandbox">Formula Sandbox</a>
+      <a href="exam.html" data-page="exam">Mock Exam</a>
+      <a href="cheatsheet.html" data-page="cheatsheet">Cheat Sheets</a>
+    </nav>
+    <div class="progress-badge" id="progress-badge">loading...</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>Cheat Sheets</h1>
+    <p>Quick reference for each domain — ribbon locations, shortcuts, and formula syntax. Good for a last pass before the exam.</p>
+  </div>
+  <div class="toolbar">
+    <button class="btn-secondary" onclick="window.print()">Print / save as PDF</button>
+  </div>
+  <div id="sheets"></div>
+</div>
+
+<footer class="site-footer">Unofficial study aid. Not affiliated with Microsoft.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  const wrap = document.getElementById("sheets");
+  CHEAT_SHEET.forEach((section) => {
+    const d = DOMAINS.find((x) => x.id === section.domain);
+    const div = document.createElement("div");
+    div.className = "sheet-section";
+    div.innerHTML = `
+      <h2>${d.name}</h2>
+      <table>
+        <thead><tr><th>Skill</th><th>Where / How</th></tr></thead>
+        <tbody>
+          ${section.items.map(([skill, how]) => `<tr><td>${skill}</td><td>${how}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    `;
+    wrap.appendChild(div);
+  });
+</script>
+</body>
+</html>

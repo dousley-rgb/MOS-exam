@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Formula Sandbox — MOS Excel Associate</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="sandbox">
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">MOS Study <span>Excel Associate</span></div>
+    <nav class="links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="practice.html" data-page="practice">Practice Quiz</a>
+      <a href="sandbox.html" data-page="sandbox">Formula Sandbox</a>
+      <a href="exam.html" data-page="exam">Mock Exam</a>
+      <a href="cheatsheet.html" data-page="cheatsheet">Cheat Sheets</a>
+    </nav>
+    <div class="progress-badge" id="progress-badge">loading...</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>Formula Sandbox</h1>
+    <p>This is a real (small) spreadsheet engine. Click a task, then type actual formulas into the actual cells — just like the performance-based MOS exam. Click Check My Work when you're done.</p>
+  </div>
+
+  <div class="sandbox-layout">
+    <div>
+      <h2 class="section-title" style="margin-top:0;">Tasks</h2>
+      <div class="task-list" id="task-list"></div>
+    </div>
+    <div>
+      <div class="task-panel card" id="task-panel"></div>
+      <div class="toolbar">
+        <button class="btn-primary" id="check-btn">Check my work</button>
+        <button class="btn-secondary" id="reset-task-btn">Reset task</button>
+      </div>
+      <div class="checks-box" id="checks-box"></div>
+      <div class="sheet-wrap" style="margin-top:16px;">
+        <table class="sheet" id="sheet"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">Unofficial study aid. Not affiliated with Microsoft. This mini formula engine supports a practical subset of Excel functions used across these tasks.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/formula-engine.js"></script>
+<script src="js/sandbox.js"></script>
+</body>
+</html>

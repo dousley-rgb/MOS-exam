@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOS Excel Associate Study Hub</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">MOS Study <span>Excel Associate</span></div>
+    <nav class="links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="practice.html" data-page="practice">Practice Quiz</a>
+      <a href="sandbox.html" data-page="sandbox">Formula Sandbox</a>
+      <a href="exam.html" data-page="exam">Mock Exam</a>
+      <a href="cheatsheet.html" data-page="cheatsheet">Cheat Sheets</a>
+    </nav>
+    <div class="progress-badge" id="progress-badge">loading...</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>Study for MOS Excel Associate (Office 2019)</h1>
+    <p>Content organized around the five official exam objective domains: worksheets &amp; workbooks, cells &amp; ranges, tables, formulas &amp; functions, and charts. Practice concepts, drill real formulas in a live spreadsheet sandbox, and time yourself with a mock exam.</p>
+  </div>
+
+  <div class="mode-cards">
+    <a class="mode-card" href="practice.html">
+      <div class="icon">📝</div>
+      <h3>Practice Quiz</h3>
+      <p>Domain-by-domain multiple choice questions with explanations, so you learn the "why" behind each answer.</p>
+    </a>
+    <a class="mode-card" href="sandbox.html">
+      <div class="icon">📊</div>
+      <h3>Formula Sandbox</h3>
+      <p>A real working mini spreadsheet. Type actual formulas into actual cells and get instant pass/fail feedback — the closest thing to the real exam format.</p>
+    </a>
+    <a class="mode-card" href="exam.html">
+      <div class="icon">⏱️</div>
+      <h3>Mock Exam</h3>
+      <p>A timed, randomized set of questions pulled across all five domains to simulate exam pressure.</p>
+    </a>
+    <a class="mode-card" href="cheatsheet.html">
+      <div class="icon">📋</div>
+      <h3>Cheat Sheets</h3>
+      <p>One-page quick reference per domain: ribbon locations, shortcuts, and formula syntax for last-minute review.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">Progress by domain</h2>
+  <p class="section-sub">Based on your practice quiz accuracy in this browser.</p>
+  <div class="grid-cards" id="domain-progress"></div>
+
+  <div class="toolbar">
+    <button class="btn-secondary" id="reset-btn">Reset all progress</button>
+  </div>
+</div>
+
+<footer class="site-footer">Unofficial study aid. Not affiliated with Microsoft. Content reflects the public MOS Excel Associate (Office 2019) skills outline.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  function renderDomainProgress() {
+    const wrap = document.getElementById("domain-progress");
+    wrap.innerHTML = "";
+    DOMAINS.forEach((d) => {
+      const acc = Storage.getDomainAccuracy(d.id);
+      const pct = acc === null ? 0 : acc;
+      const card = document.createElement("div");
+      card.className = "card domain-card";
+      card.innerHTML = `
+        <h3>${d.name}</h3>
+        <p class="meta">${acc === null ? "Not started yet" : acc + "% accuracy"}</p>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <a href="practice.html?domain=${d.id}" class="btn-ghost">Practice this domain →</a>
+      `;
+      wrap.appendChild(card);
+    });
+  }
+  renderDomainProgress();
+
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    if (confirm("Reset all saved quiz, sandbox, and exam progress in this browser?")) {
+      Storage.resetAll();
+      renderDomainProgress();
+      location.reload();
+    }
+  });
+</script>
+</body>
+</html>
